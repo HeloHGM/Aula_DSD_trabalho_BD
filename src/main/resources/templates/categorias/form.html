@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categoria')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main>
+    <div class="page-header">
+        <div>
+            <h1 th:text="${categoria.id} != null ? 'Editar categoria' : 'Nova categoria'">Categoria</h1>
+            <p>
+                <span class="tag tag--post">POST</span>
+                Persistido em PostgreSQL via JPA/Hibernate (Post-Redirect-Get).
+            </p>
+        </div>
+        <a class="btn btn--ghost" th:href="@{/categorias}">← Voltar</a>
+    </div>
+
+    <div class="card" style="max-width: 560px;">
+        <!-- Edita se houver id; senão cria. O th:action aponta para a rota certa. -->
+        <form method="post"
+              th:action="${categoria.id} != null ? @{'/categorias/' + ${categoria.id}} : @{/categorias}"
+              th:object="${categoria}" novalidate>
+            <div class="field full">
+                <label for="nome">Nome da categoria</label>
+                <input id="nome" type="text" th:field="*{nome}" th:errorclass="error"
+                       placeholder="Ex.: Notebook, Acessório, Monitor">
+                <div class="field-error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn--secondary" th:href="@{/categorias}">Cancelar</a>
+                <button class="btn" type="submit">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Salvar
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

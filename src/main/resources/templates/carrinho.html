@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Carrinho')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Seu carrinho</h1>
+            <p>
+                <span class="tag tag--session">SESSION</span>
+                Estado mantido por sessão HTTP — isolado por usuário.
+            </p>
+        </div>
+        <form th:if="${!carrinho.itens.isEmpty()}" method="post" th:action="@{/carrinho/limpar}">
+            <button class="btn btn--danger btn--sm" type="submit">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Esvaziar
+            </button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${carrinho.itens.isEmpty()}">
+        <div class="cart-empty">
+            <div class="empty-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            </div>
+            <h2 style="justify-content: center;">Carrinho vazio</h2>
+            <p style="margin-top: 0.25rem;">
+                <a th:href="@{/produtos}">Explore os produtos</a> e adicione algum item para começar.
+            </p>
+        </div>
+    </div>
+
+    <div class="card" th:unless="${carrinho.itens.isEmpty()}">
+        <div class="table-wrap" style="border: none;">
+            <table>
+                <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th style="text-align: right;">Preço</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${carrinho.itens}">
+                    <td style="font-weight: 600; color: var(--gray-900);" th:text="${item.nome}">Nome</td>
+                    <td>
+                        <span style="background: var(--primary-50); color: var(--primary-700); padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600;"
+                              th:text="${item.categoria}">Categoria</span>
+                    </td>
+                    <td style="text-align: right; font-weight: 600;"
+                        th:text="'R$ ' + ${#numbers.formatDecimal(item.preco, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-total">
+            <span class="label" th:text="${carrinho.quantidade} + ' ' + (${carrinho.quantidade == 1} ? 'item' : 'itens') + ' · Total'">3 itens · Total</span>
+            <span class="value">R$ <span th:text="${#numbers.formatDecimal(carrinho.total, 1, 'POINT', 2, 'COMMA')}">0,00</span></span>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

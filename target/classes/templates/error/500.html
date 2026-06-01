@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erro 500')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main>
+    <div class="detail-grid">
+        <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
+            <span class="status-pill status-pill--404" style="margin: 0 auto 1rem;">
+                <span class="dot"></span>
+                HTTP <span th:text="${status}">500</span>
+            </span>
+            <h1 style="justify-content: center;">Erro 500 — Erro interno</h1>
+            <p style="color: var(--gray-500); margin-top: 0.5rem;" th:text="${mensagem}">
+                Ocorreu um erro inesperado no servidor.
+            </p>
+            <p style="color: var(--gray-400); font-size: 0.82rem; margin-top: 0.5rem;">
+                Caminho: <code th:text="${path}">/</code>
+            </p>
+            <a class="btn" style="margin-top: 1.25rem;" th:href="@{/}">Voltar ao início</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

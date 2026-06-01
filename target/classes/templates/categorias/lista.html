@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categorias')}">
+</head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Categorias</h1>
+            <p>
+                <span class="tag tag--get">ORM 1:N</span>
+                Lado "um" do relacionamento — cada categoria agrupa vários produtos.
+            </p>
+        </div>
+        <a class="btn" th:href="@{/categorias/nova}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova categoria
+        </a>
+    </div>
+
+    <div style="margin-top: 1.25rem;">
+        <div th:if="${#lists.isEmpty(categorias)}" class="card" style="text-align: center; padding: 3rem 1rem;">
+            <h2 style="justify-content: center;">Nenhuma categoria cadastrada</h2>
+            <p style="color: var(--gray-500); margin-top: 0.25rem;">
+                Cadastre uma categoria para depois vincular produtos a ela.
+            </p>
+        </div>
+
+        <div class="card" th:unless="${#lists.isEmpty(categorias)}" style="padding: 0; overflow: hidden;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: var(--gray-50); text-align: left;">
+                        <th style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em;">ID</th>
+                        <th style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em;">Nome</th>
+                        <th style="padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; text-align: right;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${categorias}" style="border-top: 1px solid var(--gray-100);">
+                        <td style="padding: 0.85rem 1rem;"><code th:text="${c.id}">1</code></td>
+                        <td style="padding: 0.85rem 1rem; font-weight: 600;" th:text="${c.nome}">Nome</td>
+                        <td style="padding: 0.85rem 1rem; text-align: right; white-space: nowrap;">
+                            <a class="btn btn--sm btn--secondary" th:href="@{'/categorias/' + ${c.id} + '/editar'}">Editar</a>
+                            <form method="post" th:action="@{'/categorias/' + ${c.id} + '/excluir'}"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Excluir esta categoria?');">
+                                <button class="btn btn--sm btn--danger" type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

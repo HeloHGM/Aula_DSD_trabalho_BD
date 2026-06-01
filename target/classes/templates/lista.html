@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Produtos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+
+<main>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="page-header">
+        <div>
+            <h1>Produtos</h1>
+            <p>
+                <span class="tag tag--get">GET</span>
+                Listagem com filtro opcional via query string.
+            </p>
+        </div>
+        <a class="btn" th:href="@{/produtos/novo}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo produto
+        </a>
+    </div>
+
+    <form method="get" th:action="@{/produtos}" class="search-bar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--gray-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 0.5rem; align-self: center;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <select name="categoria" style="flex: 1; border: none; background: transparent;">
+            <option value="">Todas as categorias</option>
+            <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}"
+                    th:selected="${c.id == categoriaFiltro}">Categoria</option>
+        </select>
+        <button class="btn" type="submit">Filtrar</button>
+    </form>
+
+    <div class="filter-chip" th:if="${categoriaFiltro != null}">
+        Categoria:
+        <strong th:each="c : ${categorias}" th:if="${c.id == categoriaFiltro}" th:text="${c.nome}"></strong>
+        <a th:href="@{/produtos}" title="Limpar filtro">×</a>
+    </div>
+
+    <div style="margin-top: 1.25rem;">
+        <div th:if="${#lists.isEmpty(produtos)}" class="card" style="text-align: center; padding: 3rem 1rem;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--gray-100); display: inline-flex; align-items: center; justify-content: center; color: var(--gray-400); margin-bottom: 1rem;">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h2 style="justify-content: center;">Nenhum produto encontrado</h2>
+            <p style="color: var(--gray-500); margin-top: 0.25rem;">
+                Tente outra categoria ou <a th:href="@{/produtos}">veja todos</a>.
+            </p>
+        </div>
+
+        <div class="card-grid" th:unless="${#lists.isEmpty(produtos)}">
+            <article class="product-card" th:each="p : ${produtos}">
+                <span class="cat" th:text="${p.categoria.nome}">Categoria</span>
+                <div class="name" th:text="${p.nome}">Nome</div>
+                <div class="price">
+                    R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                </div>
+                <div th:with="qtd=${p.quantidadeEmEstoque}"
+                     class="stock"
+                     th:classappend="${qtd == 0} ? 'out' : (${qtd < 10} ? 'low' : '')"
+                     th:text="${qtd == 0} ? 'Sem estoque' : (${qtd} + ' em estoque')">10 em estoque</div>
+                <div class="actions">
+                    <a class="btn btn--sm btn--block" th:href="@{'/produtos/' + ${p.id}}">Detalhes</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
